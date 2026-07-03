@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            min-height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.24), transparent 30%),
+                radial-gradient(circle at 80% 10%, rgba(255,255,255,0.16), transparent 24%),
+                linear-gradient(135deg, #8b5cf6 0%, #6366f1 24%, #3b82f6 58%, #0f766e 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 16s ease infinite;
+            color: #fff;
+            position: relative;
+            isolation: isolate;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(70px);
+            opacity: 0.5;
+            animation: floatGlow 8s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            background: radial-gradient(circle, #f59e0b 0%, transparent 60%);
+            top: -25%;
+            left: -15%;
+        }
+
+        body::after {
+            background: radial-gradient(circle, #f472b6 0%, transparent 62%);
+            bottom: -20%;
+            right: -12%;
+            animation-duration: 10s;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatGlow {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to { transform: translate3d(20px, -20px, 0) scale(1.08); }
+        }
+
+        .card-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 36px 28px;
+            width: min(94vw, 540px);
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            transition: transform 0.45s ease, box-shadow 0.45s ease;
+        }
+
+        .card-container:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+        }
+
+        .card-container.celebrate {
+            animation: cardPop 0.7s ease;
+        }
+
+        @keyframes cardPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .heart-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            filter: drop-shadow(0 16px 35px rgba(255, 20, 147, 0.5));
+            animation: heartBeat 1.4s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+            margin-bottom: 26px;
+        }
+
+        .heart-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: -16px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255,255,255,0.35);
+            animation: rotateRing 10s linear infinite;
+        }
+
+        .heart-wrapper::after {
+            content: "✨";
+            position: absolute;
+            top: -10px;
+            right: -8px;
+            font-size: 1.35rem;
+            animation: float 2.2s ease-in-out infinite;
+        }
+
+        .heart-clip {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #ffffff, #eef2ff);
+            clip-path: polygon(50% 15%, 65% 0%, 85% 0%, 100% 15%, 100% 40%, 85% 65%, 50% 95%, 15% 65%, 0% 40%, 0% 15%, 15% 0%, 35% 0%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 4px rgba(255,255,255,0.25);
+        }
+
+        .heart-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 1s ease, transform 1s ease;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes rotateRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .greeting-title {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            margin-bottom: 6px;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.55), 0 0 24px rgba(255, 0, 128, 0.45);
+        }
+
+        .name-placeholder {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #fff;
+            font-style: italic;
+            background: linear-gradient(90deg, #fef3c7 0%, #fde68a 22%, #c4b5fd 55%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 12px rgba(255, 215, 0, 0.45));
+            display: inline-block;
+            margin-bottom: 22px;
+            animation: nameGlow 2.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes nameGlow {
+            from { transform: scale(1); }
+            to { transform: scale(1.03); }
+        }
+
+        .action-btn {
+            background: linear-gradient(45deg, #4c1d95, #6d28d9 50%, #2563eb 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px 38px;
+            font-size: 1.08rem;
+            font-weight: 700;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 24px rgba(76, 29, 149, 0.35);
+            outline: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.28) 50%, transparent 80%);
+            transform: translateX(-120%);
+            transition: transform 0.6s ease;
+        }
+
+        .action-btn:hover::before {
+            transform: translateX(120%);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 16px 36px rgba(76, 29, 149, 0.45);
+        }
+
+        .action-btn.clicked {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(6px);
+            color: #ffffff;
+            transform: scale(0.97);
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        .romantic-message {
+            margin-top: 24px;
+            font-size: 1.16rem;
+            color: #ffffff;
+            font-weight: 500;
+            line-height: 1.7;
+            max-width: 95%;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+            direction: rtl;
+            padding: 16px 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .romantic-message.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.4rem;
+            opacity: 0.75;
+            animation: drift 6s linear infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .heart-a {
+            top: 12%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart-b {
+            top: 20%;
+            right: 12%;
+            animation-delay: 1.5s;
+        }
+
+        .heart-c {
+            bottom: 10%;
+            left: 15%;
+            animation-delay: 3s;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(8deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @media (max-width: 480px) {
+            .card-container { padding: 26px 18px; }
+            .heart-wrapper { width: 220px; height: 220px; }
+            .greeting-title { font-size: 2rem; }
+            .name-placeholder { font-size: 2.6rem; }
+            .romantic-message { font-size: 1rem; padding: 14px 16px; }
+            .action-btn { padding: 12px 28px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="audio/1.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="particle-canvas"></canvas>
+    <div class="floating-heart heart-a">💖</div>
+    <div class="floating-heart heart-b">💗</div>
+    <div class="floating-heart heart-c">✨</div>
+
+    <div class="card-container">
+        <div class="heart-wrapper">
+            <div class="heart-clip">
+                <img id="heart-img" class="heart-photo" src="images/img1.jpg" alt="Birthday Girl">
+            </div>
+        </div>
+
+        <h1 class="greeting-title">Happy Birthday</h1>
+        <div class="name-placeholder">صفاء الزلة</div>
+        
+        <button id="surprise-btn" class="action-btn">😉عبزي نقلوك حاجة</button>
+
+        <div id="love-message" class="romantic-message">
+            عنداك غير نحرش بايبي 😁 حبيت نقولك كل عام ونتي بخير هدي مجرد هدية صغيرة علابالك بحالتي المادية حاليا علابيها مدرتلكش هدية تصلح مهم happy birthday صفاء❤️❤️
+            
+        </div>
+    </div>
+
+    <script>
+        const surpriseBtn = document.getElementById('surprise-btn');
+        const heartImg = document.getElementById('heart-img');
+        const loveMessage = document.getElementById('love-message');
+        const bgMusic = document.getElementById('bg-music');
+        const card = document.querySelector('.card-container');
+        
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const secondImageUrl = "images/img2.jpg";
+        let celebrationMode = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // --- Optimized Particle Engine ---
+        class Particle {
+            constructor(isExplosion = false) {
+                this.isExplosion = isExplosion;
+                this.init();
+            }
+
+            init() {
+                if (this.isExplosion) {
+                    // Start exactly from the button position
+                    this.x = canvas.width / 2;
+                    this.y = canvas.height * 0.75;
+                    // Burst out in 360 degrees
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 6 + 4;
+                    this.speedX = Math.cos(angle) * speed;
+                    this.speedY = Math.sin(angle) * speed;
+                    this.size = Math.random() * 10 + 6;
+                } else {
+                    // Regular floating flow
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height - canvas.height; // start above viewport
+                    this.speedX = (Math.random() - 0.5) * 1;
+                    this.speedY = celebrationMode ? (Math.random() * 3 + 1.5) : (Math.random() * 1.5 + 0.5); // speed up if clicked
+                    this.size = Math.random() * 8 + 5;
+                }
+
+                this.opacity = Math.random() * 0.6 + 0.4;
+                this.type = Math.random() > 0.4 ? 'heart' : 'sparkle';
+                this.color = this.type === 'heart' ? (celebrationMode ? '#ff007f' : '#ff4b72') : '#ffd700';
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.05;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+
+                if (this.isExplosion) {
+                    this.speedX *= 0.98; // gravity/drag effect
+                    this.speedY *= 0.98;
+                    this.opacity -= 0.01; // fade out quickly
+                } else {
+                    // Regular particles slow fade at bottom
+                    if (this.y > canvas.height - 100) this.opacity -= 0.01;
+                }
+
+                // Infinite loop check without breaking the array
+                if (this.opacity <= 0 || this.y > canvas.height || this.x < 0 || this.x > canvas.width) {
+                    if (this.isExplosion) {
+                        // Remove explosion particles once dead
+                        return false;
+                    } else {
+                        // Respawn ambient particles infinitely
+                        this.init();
+                    }
+                }
+                return true;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+
+                if (this.type === 'heart') {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-this.size / 2, -this.size / 2, -this.size, +this.size / 3, 0, this.size);
+                    ctx.bezierCurveTo(this.size, +this.size / 3, this.size / 2, -this.size / 2, 0, 0);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = '#fff7c2';
+                    ctx.shadowColor = '#ffd700';
+                    ctx.shadowBlur = 10;
+                    ctx.beginPath();
+                    for (let i = 0; i < 4; i++) {
+                        ctx.lineTo(0, -this.size);
+                        ctx.lineTo(this.size / 3, -this.size / 3);
+                        ctx.rotate(Math.PI / 2);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // Initialize Background Flow
+        const ambientCount = 50;
+        let particles = [];
+        for (let i = 0; i < ambientCount; i++) {
+            let p = new Particle(false);
+            p.y = Math.random() * canvas.height; // spread them initially
+            particles.push(p);
+        }
+
+        // --- Interaction Event ---
+        surpriseBtn.addEventListener('click', () => {
+            bgMusic.play().catch(() => console.log("Audio waiting for interaction."));
+            celebrationMode = true;
+
+            card.classList.remove('celebrate');
+            void card.offsetWidth;
+            card.classList.add('celebrate');
+
+            // 1. Zoom out & Blur Image
+            heartImg.style.transform = 'scale(0.85)';
+            heartImg.style.filter = 'blur(15px)';
+            
+            // 2. Dynamic Image swap & reveal
+            setTimeout(() => {
+                heartImg.src = secondImageUrl;
+                heartImg.style.transform = 'scale(1)';
+                heartImg.style.filter = 'blur(0px)';
+            }, 500);
+
+            // 3. Text Reveal
+            loveMessage.classList.add('reveal');
+            
+            // 4. Transform Button Style perfectly
+            surpriseBtn.textContent = " عندك واحد الترمة 🍑😘😝";
+            surpriseBtn.classList.add('clicked');
+
+            // 5. Inject 80 Massive Explosion Particles seamlessly into the loop
+            for (let i = 0; i < 80; i++) {
+                particles.push(new Particle(true));
+            }
+        });
+
+        // --- Flawless Animation Loop ---
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Filter out dead explosion particles while maintaining ambient loop
+            particles = particles.filter(p => {
+                const isAlive = p.update();
+                if (isAlive) p.draw();
+                return isAlive;
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
